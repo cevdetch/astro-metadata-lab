@@ -25,7 +25,7 @@
     "astro": "^7.4.2"
   },
   "devDependencies": {
-    "deadhead": "0.3.1",
+    "deadhead": "0.4.0",
     "schema-dts": "2.1.0"
   }
 }
