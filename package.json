@@ -5,24 +5,25 @@
   "type": "module",
   "version": "0.0.1",
   "license": "MIT",
+  "packageManager": "bun@1.4.5",
   "engines": {
     "node": ">=24.8.0"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "test": "node src/metadata-cases/cases.test.mjs && node src/metadata-cases/hosting.test.mjs && node src/metadata-cases/coverage.test.mjs",
-    "coverage": "node scripts/coverage.mjs --write",
-    "check:coverage": "node scripts/coverage.mjs --check",
-    "verify:build": "node scripts/verify-build.mjs",
+    "test": "bun test src/metadata-cases/cases.test.mjs src/metadata-cases/hosting.test.mjs src/metadata-cases/coverage.test.mjs",
+    "coverage": "bun scripts/coverage.mjs --write",
+    "check:coverage": "bun scripts/coverage.mjs --check",
+    "verify:build": "bun scripts/verify-build.mjs",
     "lint:html": "deadhead dist/index.html dist/cases/index.html dist/cases/testing dist/cases/results dist/cases/compare",
-    "verify": "pnpm test && pnpm check:coverage && pnpm build && pnpm verify:build && pnpm lint:html",
+    "verify": "bun run test && bun run check:coverage && bun run build && bun run verify:build && bun run lint:html",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.2"
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
   },
   "devDependencies": {
     "deadhead": "0.4.0",

@@ -30,7 +30,7 @@ if (!values.write && !values.check) {
   if (values.write) {
     await writeFile(new URL('README.md', root), next);
   } else if (next !== readme) {
-    console.error('README.md coverage is out of date; run pnpm coverage');
+    console.error('README.md coverage is out of date; run bun run coverage');
     process.exit(1);
   } else {
     console.log('README.md coverage matches the result records.');

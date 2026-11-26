@@ -47,7 +47,7 @@ Cases with no recorded observation yet:
 - indexing: `http-noindex`
 <!-- coverage:end -->
 
-`pnpm coverage` rewrites this block from the records, and `pnpm verify` fails
+`bun run coverage` rewrites this block from the records, and `bun run verify` fails
 when it is out of date.
 
 ## Cases
@@ -103,14 +103,14 @@ results are observations rather than rules.
 
 ## Run it
 
-Use Node **24** (`.node-version`) and pnpm. The locked Astro version is 7.4.2.
+Use Node **24** (`.node-version`) and Bun. The locked Astro version is 7.4.13.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm verify
+bun install --frozen-lockfile
+bun run verify
 ```
 
-`pnpm verify` runs the Node tests (including a check of Astro's dev route
+`bun run verify` runs the Node tests (including a check of Astro's dev route
 matching), checks the README coverage block, builds the site, then checks every
 case, source and comparison output, the exact fixture HTML, asset bytes, manifest
 paths, host rules and the absence of a client JS bundle, and finally lints the
@@ -121,17 +121,17 @@ client testing.
 For development, run the dev server in the background:
 
 ```sh
-pnpm astro dev --background
-pnpm astro dev status
-pnpm astro dev logs
-pnpm astro dev stop
+bun run astro dev --background
+bun run astro dev status
+bun run astro dev logs
+bun run astro dev stop
 ```
 
 To repeat the artifact check under a mount point:
 
 ```sh
-pnpm astro build --base /project --outDir /tmp/astro-case-subpath
-pnpm verify:build --out-dir /tmp/astro-case-subpath --base /project
+bun run astro build --base /project --outDir /tmp/astro-case-subpath
+bun run verify:build --out-dir /tmp/astro-case-subpath --base /project
 ```
 
 The host must mount that output at `/project/`. The Cloudflare Pages instructions
@@ -149,10 +149,10 @@ repository and choose:
 | --- | --- |
 | Production branch | `main` |
 | Root directory | Repository root |
-| Build command | `pnpm verify` |
+| Build command | `bun run verify` |
 | Build output directory | `dist` |
 | Node | `24`, from `.node-version` |
-| `PNPM_VERSION` environment variable | `10.11.1`, the documented Pages default; pin it for repeatable builds |
+| `BUN_VERSION` environment variable | `1.4.5` |
 
 Use the static build. The project needs no adapter, Wrangler, Pages Functions or
 deployment credentials. See Cloudflare's [Astro Pages guide](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/)
@@ -198,7 +198,7 @@ clients need to reach the published URLs without authentication.
    [link-preview](src/metadata-cases/results/link-preview-test-table.md) or
    [HTTP](src/metadata-cases/results/http-test-table.md) worksheet, then copy the
    rows into the case records.
-4. Run `pnpm coverage` to refresh the README block, then `pnpm verify`.
+4. Run `bun run coverage` to refresh the README block, then `bun run verify`.
 
 [`manual-tests.md`](src/metadata-cases/manual-tests.md), published at
 `/cases/testing/`, describes the browser, mobile, messaging and HTTP protocols.
