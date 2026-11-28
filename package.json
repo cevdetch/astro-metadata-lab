@@ -17,7 +17,8 @@
     "check:coverage": "bun scripts/coverage.mjs --check",
     "verify:build": "bun scripts/verify-build.mjs",
     "lint:html": "deadhead dist/index.html dist/cases/index.html dist/cases/testing dist/cases/results dist/cases/compare",
-    "verify": "bun run test && bun run check:coverage && bun run build && bun run verify:build && bun run lint:html",
+    "lint:unused": "knip",
+    "verify": "bun run lint:unused && bun run test && bun run check:coverage && bun run build && bun run verify:build && bun run lint:html",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "deadhead": "0.4.0",
+    "knip": "6.49.0",
     "schema-dts": "2.1.0"
   }
 }

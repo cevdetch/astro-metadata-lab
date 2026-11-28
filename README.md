@@ -110,7 +110,8 @@ bun install --frozen-lockfile
 bun run verify
 ```
 
-`bun run verify` runs the Node tests (including a check of Astro's dev route
+`bun run verify` checks for unused files, exports and dependencies with
+[knip](https://knip.dev), runs the Node tests (including a check of Astro's dev route
 matching), checks the README coverage block, builds the site, then checks every
 case, source and comparison output, the exact fixture HTML, asset bytes, manifest
 paths, host rules and the absence of a client JS bundle, and finally lints the
