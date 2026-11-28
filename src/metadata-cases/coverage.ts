@@ -3,9 +3,9 @@
 // from the registry in results/sessions.md and its status is not "not tested".
 import type { MetadataCase } from './cases.ts';
 
-export type RunKind = 'browser' | 'social' | 'http';
+type RunKind = 'browser' | 'social' | 'http';
 export interface Run { id: string; kind: RunKind; date: string; client: string }
-export interface GroupCoverage {
+interface GroupCoverage {
   group: string;
   cases: number;
   observed: string[];
